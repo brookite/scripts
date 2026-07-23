@@ -8,6 +8,7 @@ with `argparse` also support `-h`/`--help`.
 
 - `bitflag_visualize.py` — display an integer as a table of bits and named flags (`json5`).
 - `bmi_calc.py` — calculate BMI and report healthy weight or height thresholds.
+- `bibtex_to_cite.py` — format BibTeX entries as a CSL bibliography (`citeproc-py`).
 - `calendaralt.py` — find years with the same calendar.
 - `colorconv.py` — convert between HEX, RGB(A), HSL(A), and CMYK colors.
 - `export_gh_starred.py` — export a user's starred GitHub repositories (`requests`).
