@@ -23,6 +23,7 @@ Usage:
 Skill format:
   SOURCE
   SOURCE:skill-a,skill-b
+  ./PATH or ../PATH (in a --file list) resolves relative to that list file.
 
 Commands:
   global --file FILE  Install each skill entry from FILE globally.
@@ -96,15 +97,23 @@ install_entry() {
 
 read_skill_list() {
     local list_file="$1"
-    local line entry
+    local list_dir line entry
 
     [[ -f "$list_file" ]] || fail_usage "Skill list file not found: $list_file"
+    list_dir="$(cd "$(dirname "$list_file")" && pwd)"
 
     while IFS= read -r line || [[ -n "$line" ]]; do
         entry="${line%$'\r'}"
         entry="${entry#"${entry%%[![:space:]]*}"}"
         entry="${entry%"${entry##*[![:space:]]}"}"
         [[ -z "$entry" || "$entry" == \#* ]] && continue
+
+        parse_entry "$entry"
+        # Explicit relative paths are resolved from the list file's directory.
+        if [[ "$SOURCE" == . || "$SOURCE" == .. || "$SOURCE" == ./* || "$SOURCE" == ../* ]]; then
+            entry="$list_dir/$SOURCE"
+            [[ -n "$SKILL" ]] && entry+=":$SKILL"
+        fi
         SKILL_ENTRIES+=("$entry")
     done < "$list_file"
 }
