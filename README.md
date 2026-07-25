@@ -15,6 +15,7 @@ with `argparse` also support `-h`/`--help`.
 - `extract_highlighting_docx.py` — print highlighted DOCX text (`python-docx`).
 - `extract_pdf_annotations.py` — export PDF annotations to JSON (`PyMuPDF`).
 - `grow_percentage.py` — interactively calculate percentage changes.
+- `gitignore_cleanup.py` — list paths ignored by a `.gitignore` and optionally move them to the system trash (`pathspec`, `Send2Trash`).
 - `md_indexer.py` — build JSON indexes for Markdown files (optional `PyYAML`).
 - `pdfmerger.py`, `pdfslicer.py` — merge and slice PDFs (`pypdf`).
 - `pip_checkcompat.py` — inspect PyPI wheel compatibility (`requests`, `packaging`).
