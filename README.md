@@ -37,7 +37,7 @@ python3.14 colorconv.py '#336699' --hsl
 
 - `abandoned_branches.sh` — classify Git branches relative to a target branch.
 - `imagequant.sh` — optimize large PNG files with `pngquant` and `oxipng`.
-- `skills.sh` — install agent skills from local arguments or a list file.
+- `skills.sh` — install, remove, reinstall, or replace agent skills from local arguments or a list file.
 - `windows/GenerateWiFiPasswordList.ps1` — convert saved Windows Wi-Fi profiles into NetworkManager connections.
 - `windows/Microsoft.PowerShell_profile.ps1` — configure UTF-8 console and tool output.
 
